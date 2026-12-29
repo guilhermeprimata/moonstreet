@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build MOON STREET (4-IN-1) Firmware for M-VAVE FM-1 (build/moonstreet.fwsc, FM-1_723)
+# Build MOON STREET (4-IN-1) Firmware for M-VAVE FM-1 (build/moonstreet.fwsc, FM-1_742)
 set -e
 
 TC="${JIELI_TOOLCHAIN:?JIELI_TOOLCHAIN must point at the JieLi Linux x86-64 toolchain}"
@@ -113,8 +113,8 @@ $CC -Os -ffunction-sections -fno-builtin -DLDR_SLOT_SWITCH=1 -Wall -Wno-unused-f
 "$TC/common/bin/objcopy" -O binary -j .text "$OUT/loader.elf" "$OUT/loader.bin"
 python3 "$ROOT/tools/pack_ota.py" "$OUT/loader.bin" "$OUT/ota.bin"
 
-echo "[6/6] Packaging build/moonstreet.fwsc (FM-1_723)..."
-AC79_SDK="$SDK" python3 "$BSP/tools/fm1pkg.py" "$OUT/moonstreet.bin" "$OUT/ota.bin" "$ROOT/build/moonstreet.fwsc" --product FM-1_723
+echo "[6/6] Packaging build/moonstreet.fwsc (FM-1_742)..."
+AC79_SDK="$SDK" python3 "$BSP/tools/fm1pkg.py" "$OUT/moonstreet.bin" "$OUT/ota.bin" "$ROOT/build/moonstreet.fwsc" --product FM-1_742
 cp "$OUT/moonstreet.bin" "$ROOT/build/moonstreet.bin"
 (cd "$ROOT/build" && sha256sum moonstreet.fwsc > moonstreet.fwsc.sha256)
 echo "Done: $ROOT/build/moonstreet.fwsc"

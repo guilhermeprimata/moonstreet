@@ -22,7 +22,7 @@
 extern "C" {
 #endif
 
-#define MS_PRODUCT_ID "FM-1_723"
+#define MS_PRODUCT_ID "FM-1_742"
 
 /* Isolated FL_DATA Partition Table (0x097000 .. 0x0E0000 = 292 KiB) */
 #define MS_FL_TRAP_BASE  0x097000u
